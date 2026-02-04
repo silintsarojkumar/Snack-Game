@@ -4,8 +4,8 @@ const modal = document.querySelector(".modal")
 const startGameModal = document.querySelector('.start-game')
 const gameOverModal =  document.querySelector('.game-over')
 const restartBtn = document.querySelector('.btn-restart');
-const blockHeight = 50;
-const blockWidth =50;
+const blockHeight = 30;
+const blockWidth =30;
 let score = document.querySelector('#score')
 let scr = 0;
 let high_score = document.querySelector("#high-score");
@@ -43,7 +43,7 @@ for (let row = 0;row<rows;row++){
         
         block.classList.add('block');
         board.appendChild(block);
-        block.innerText= `${row},${col}`
+        
         blocks[`${row}-${col}`] = block;
 
     }
@@ -78,7 +78,7 @@ if(head.x==food.x&&head.y==food.y){
     blocks[`${food.x}-${food.y}`].classList.remove('food')
     food = {x:Math.floor(Math.random()*rows),y:Math.floor(Math.random()*cols)}
     blocks[`${food.x}-${food.y}`].classList.add('food')
-    scr = scr+1
+    scr = scr+5
     score.innerText = scr
     hig_scr = localStorage.getItem['highScore']||0;
     hig_scr = Math.max(scr,hig_scr)
